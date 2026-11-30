@@ -1,7 +1,15 @@
 {
-  "gaps": [],
+  "gaps": [
+    {
+      "metric_trend": "Cash from operations was 1.66x net income and DSO fell from 70 to 63 days while revenue grew 26.9%",
+      "management_quote": "The increase in operating cash flows was primarily attributable to higher customer collections as we made substantial progress in managing our billed and unbilled trade receivables",
+      "severity": 2,
+      "pattern": "none_yet",
+      "diligence_step": "Check the cash flow statement for working-capital timing items, unbilled receivables and deferred revenue balances to confirm the cash jump is collections-driven and sustainable, and whether prior-year cash flow was unusually low."
+    }
+  ],
   "text_risk_score": 2,
-  "summary": "Management's account fits the metrics. Revenue growth is explained as organic plus acquisitions, days sales outstanding improved, and cash from operations exceeds net income. The small margin dip is attributed to utilization and foreign exchange losses. No clear wording-versus-numbers gap was found.",
+  "summary": "Management's claims of better collections and utilization-driven margin pressure match the metrics: DSO fell, cash flow exceeded profit, and gross margin slipped modestly. No clear mismatch between narrative and numbers; only a low-level check of cash flow sustainability is suggested.",
   "dropped": [],
   "blind_id": "C17",
   "prompt_version": "forensic_v1"

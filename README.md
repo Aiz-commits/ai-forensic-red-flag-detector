@@ -45,8 +45,10 @@ World Wide, SeaChange, LadRx/CytRx, Liquidity Services, Hub Group). Banks and in
    1.0 — a common Beneish convention — and listed per company.
 4. **Blind AI reading:** the MD&A section is extracted, company names/brands replaced by "the Company", files
    shuffled to random IDs C01–C20. A fresh AI agent (Claude Sonnet) reads each file with only trend metrics —
-   never the M/Z scores, the name, or the role. Every quote is checked **word-for-word** by Python; 1 invented or
-   edited quote was dropped. Prompt: [`prompts/forensic_v1.md`](prompts/forensic_v1.md).
+   never the M/Z scores, the name, or the role. Every quote is checked **word-for-word** by Python (invented or
+   edited quotes are dropped; 0 in the final run). Prompt: [`prompts/forensic_v1.md`](prompts/forensic_v1.md).
+   An independent code review caught that 3 filings' MD&A had been cut from a cross-reference instead of the real
+   heading; this was fixed, and those AI readings were re-run before the results above.
 
 ### Rules fixed before results
 Formulas flag = M-Score > −1.78 OR Z-Score < 1.81 · AI flag = score ≥ 7 · Combined OR = formula flag OR AI ≥ 7 ·

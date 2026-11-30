@@ -8,7 +8,8 @@ PATTERNS = {"channel_stuffing", "premature_revenue_recognition", "capitalized_ex
             "receivables_quality_deterioration", "off_balance_sheet_concealment",
             "cookie_jar_reserves", "round_tripping", "none_yet"}
 _QUOTE_MAP = str.maketrans({"“": '"', "”": '"', "‘": "'", "’": "'",
-                            "–": "-", "—": "-", "\xa0": " "})
+                            "–": "-", "—": "-", "\xa0": " ",
+                            "\x91": "'", "\x92": "'", "\x93": '"', "\x94": '"'})
 
 
 def normalise(s: str) -> str:

@@ -12,10 +12,10 @@ KNX,peer,False,2,False,False,False
 ICON,fraud,True,6,False,True,True
 WWW,peer,False,4,False,False,False
 TNGO,fraud,False,4,False,False,False
-SEAC,peer,False,4,False,False,False
+SEAC,peer,False,3,False,False,False
 OSIR,fraud,True,6,False,True,True
 LADX,peer,,2,False,,False
 SCOR,fraud,False,6,False,False,False
-LQDT,peer,False,4,False,False,False
+LQDT,peer,False,5,False,False,False
 RRTS,fraud,False,3,False,False,False
 HUBG,peer,False,2,False,False,False

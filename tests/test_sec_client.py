@@ -38,6 +38,15 @@ def test_second_call_uses_cache(monkeypatch, tmp_path):
     assert any(tmp_path.iterdir())
 
 
+def test_get_text_decodes_cp1252_when_not_utf8(monkeypatch, tmp_path):
+    class Bytes(FakeResponse):
+        content = b"Management\x92s discussion"
+
+    monkeypatch.setattr(requests.Session, "get", lambda self, url, headers=None, timeout=None: Bytes({}))
+    text = SecClient("ua", tmp_path, min_interval=0).get_text("https://x.test/a.htm")
+    assert text == "Management’s discussion"
+
+
 def test_sends_user_agent(monkeypatch, tmp_path):
     seen = {}
 

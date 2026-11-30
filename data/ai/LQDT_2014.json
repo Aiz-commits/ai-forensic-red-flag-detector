@@ -1,29 +1,22 @@
 {
   "gaps": [
     {
-      "metric_trend": "Cash from operations was only 0.39x net income and revenue fell 2.0%, while management reports a large increase in receivables, inventory and prepaid expense",
-      "management_quote": "a net increase in accounts receivable, inventory and prepaid expense of $47.4 million",
+      "metric_trend": "Cash from operations was only 0.39x net income and net income exceeded operating cash flow by 4.3% of total assets, while net income was supported by a one-off liability reversal",
+      "management_quote": "we determined that the fair value of the earn-out from the NESA acquisition was zero and have reversed the liability of $18.6 million",
+      "severity": 6,
+      "pattern": "cookie_jar_reserves",
+      "diligence_step": "Review the NESA earn-out valuation inputs and timing of the June 2014 reversal, compare to prior-period earn-out estimates, and recompute earnings and cash flow excluding the reversal."
+    },
+    {
+      "metric_trend": "Operating cash flow fell far below net income (0.39x) while receivables, inventory and prepaids grew sharply on a small revenue decline",
+      "management_quote": "additional warehouse space due to the increase in our inventory",
       "severity": 5,
       "pattern": "inventory_obsolescence_hiding",
-      "diligence_step": "Break the $47.4 million working-capital build into receivables, inventory and prepaids; review inventory aging, allowance for inventory and sell-through rates given lower value product mix and falling GMV."
-    },
-    {
-      "metric_trend": "Revenue fell 2.0% and cash from operations was 0.39x net income, yet inventory is described as growing enough to need extra warehouse space",
-      "management_quote": "$7.1 million for additional warehouse space due to the increase in our inventory",
-      "severity": 4,
-      "pattern": "inventory_obsolescence_hiding",
-      "diligence_step": "Compare inventory growth to sales trend, test inventory valuation and write-down reserves, and check whether the added inventory consists of slow-moving lower value items."
-    },
-    {
-      "metric_trend": "Net income was supported by a non-cash gain while cash from operations lagged profit (accruals about 4.3% of assets)",
-      "management_quote": "based on revised estimates and unfavorable developments in the business, we determined that the fair value of the earn-out from the NESA acquisition was zero and have reversed the liability of $18.6 million",
-      "severity": 4,
-      "pattern": "cookie_jar_reserves",
-      "diligence_step": "Review the earn-out valuation assumptions and timing of the reversal, reconcile the $18.6 million versus $18.4 million figures cited in the text, and compute earnings excluding the reversal."
+      "diligence_step": "Obtain the inventory aging, reserve rollforward and sell-through data, and test whether lower-value surplus items are carried above realizable value."
     }
   ],
-  "text_risk_score": 4,
-  "summary": "Cash from operations lagged profit mainly because of a large working-capital build, including inventory, and a non-cash earn-out reversal gain. Receivable days are stable, so collections look fine. Inventory growth during falling sales and the earn-out reversal merit moderate scrutiny.",
+  "text_risk_score": 5,
+  "summary": "Revenue fell 2.0% and receivable days are stable, but operating cash flow is well below profit. Earnings were helped by an $18.6 million earn-out liability reversal, and inventory grew. These are explained but warrant checks of reserve judgments and inventory valuation.",
   "dropped": [],
   "blind_id": "C11",
   "prompt_version": "forensic_v1"

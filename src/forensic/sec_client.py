@@ -49,9 +49,13 @@ class SecClient:
         return data
 
     def get_text(self, url: str) -> str:
-        path = self._cache_path(url, ".txt")
+        path = self._cache_path(url, ".v2.txt")  # v2: decoded utf-8 / cp1252 (v1 used requests' Latin-1 guess)
         if path.exists():
             return path.read_text(encoding="utf-8")
-        text = self._fetch(url).text
+        raw = self._fetch(url).content
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            text = raw.decode("cp1252", errors="replace")
         path.write_text(text, encoding="utf-8")
         return text

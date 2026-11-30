@@ -1,22 +1,22 @@
 {
   "gaps": [
     {
-      "metric_trend": "DSO rose from 84 to 98 days while revenue grew 12.5%",
+      "metric_trend": "DSO rose from 84 to 98 days while revenue grew 12.5%, so receivables grew faster than sales",
       "management_quote": "Cash provided by operating activities was adversely impacted by a $14.3 million increase in accounts receivable",
       "severity": 5,
       "pattern": "receivables_quality_deterioration",
-      "diligence_step": "Age the receivables by customer and bucket, compare the allowance for bad debts and customer credits year over year, and check whether the increase is concentrated in recent acquisition customers or in billing timing."
+      "diligence_step": "Obtain the AR aging and allowance roll-forward, check subsequent cash collections and any change in billing terms or large unbilled balances."
     },
     {
-      "metric_trend": "Cash from operations is 6.66x net income, driven mainly by large non-cash stock-based compensation, while gross margin slipped from 55.0% to 54.1%",
+      "metric_trend": "Cash from operations is 6.66x net income, driven largely by stock-based compensation add-backs while net income fell",
       "management_quote": "Our Adjusted EBITDA has increased annually for each fiscal year since 2007 and we expect it to continue to increase in our fiscal year ending December 31, 2015.",
       "severity": 3,
       "pattern": "none_yet",
-      "diligence_step": "Reconcile Adjusted EBITDA to GAAP net income, quantify the effect of stock-based compensation and share buybacks on free cash flow, and check whether the long implementation-fee recognition period flatters reported revenue."
+      "diligence_step": "Reconcile Adjusted EBITDA to GAAP net income and assess how much of operating cash flow relies on non-cash stock compensation rather than earnings."
     }
   ],
   "text_risk_score": 4,
-  "summary": "Receivables days rose notably and receivables absorbed a large share of operating cash, though management discloses this openly. Operating cash flow is far above net income mostly because of stock-based compensation. No clear contradiction between text and numbers, but receivables quality and non-GAAP emphasis merit follow-up.",
+  "summary": "Receivables grew much faster than revenue and DSO rose 14 days, with only a cash-flow mention rather than an explanation. Operating cash flow depends heavily on stock-compensation add-backs, and management emphasizes Adjusted EBITDA. Other trends are mostly explained. Moderate risk.",
   "dropped": [],
   "blind_id": "C10",
   "prompt_version": "forensic_v1"
