@@ -1,0 +1,8 @@
+{
+  "gaps": [],
+  "text_risk_score": 2,
+  "summary": "The supplied text is mostly business description and risk factors and stops at the selected financial data. It has no management claims about collections, demand or cash flow that conflict with the metrics. DSO is stable, margins edged up and cash from operations exceeds net income. No clear gap found.",
+  "dropped": [],
+  "blind_id": "C13",
+  "prompt_version": "forensic_v1"
+}

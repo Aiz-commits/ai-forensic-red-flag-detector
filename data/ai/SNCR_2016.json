@@ -1,0 +1,30 @@
+{
+  "gaps": [
+    {
+      "metric_trend": "DSO fell from 116 to 105 days but remains high, and cash from operations is 7.28x net income, which management ties to collection timing",
+      "management_quote": "Increase of $63.9 million in net working capital, specifically, the favorable timing of collections.",
+      "severity": 4,
+      "pattern": "receivables_quality_deterioration",
+      "diligence_step": "Reconcile the working-capital cash inflow to receivable, deferred revenue and accrual balances; check for factoring, early collections, or timing shifts and the divestiture gain's effect on net income."
+    },
+    {
+      "metric_trend": "Gross margin fell from 63.7% to 59.3% while cost of services rose 25% against revenue growth of 11%; loss from continuing operations widened",
+      "management_quote": "We do not believe we are at significant risk for impairment.",
+      "severity": 4,
+      "pattern": "none_yet",
+      "diligence_step": "Review the goodwill impairment test inputs, reporting-unit headroom and sensitivity, given continuing operating losses and divested activation assets."
+    },
+    {
+      "metric_trend": "Revenue growth of 11.4% alongside a revenue reclassification from Activation to Cloud that raises the reported Cloud share",
+      "management_quote": "As a result of this new offering we reclassified revenue historically derived from Cloud Analytics offering to the Cloud category.",
+      "severity": 3,
+      "pattern": "premature_revenue_recognition",
+      "diligence_step": "Verify the basis for the segment reclassification, compare prior-period segment data, and test revenue recognition on minimum-guarantee and multi-element contracts."
+    }
+  ],
+  "text_risk_score": 4,
+  "summary": "Cash flow far above net income is mostly explained by a divestiture gain and working-capital timing, and DSO improved. Moderate concerns: margin compression, goodwill confidence despite losses, and revenue reclassification between segments. No clear contradiction between words and numbers.",
+  "dropped": [],
+  "blind_id": "C09",
+  "prompt_version": "forensic_v1"
+}

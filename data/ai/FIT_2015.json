@@ -1,0 +1,30 @@
+{
+  "gaps": [
+    {
+      "metric_trend": "Cash from operations was only 0.62x net income and the accrual gap was 4.4% of total assets despite 149% revenue growth",
+      "management_quote": "a $231.1 million increase in accounts receivable due to increased sales in the fourth quarter of 2015",
+      "severity": 5,
+      "pattern": "receivables_quality_deterioration",
+      "diligence_step": "Age the receivables by customer and period, test subsequent cash collections, and reconcile the receivable build to Q4 shipments and the reserves for returns and price protection."
+    },
+    {
+      "metric_trend": "DSO metric shows 92 days versus 117 prior year, while MD&A reports DSO rising from 48 to 56 days; the two figures do not agree and the rise is attributed to timing",
+      "management_quote": "increased from 48 days as of December 31, 2014 to 56 days as of December 31, 2015 due to higher sales in the beginning of the fourth quarter of 2015",
+      "severity": 5,
+      "pattern": "premature_revenue_recognition",
+      "diligence_step": "Reconcile management's DSO calculation to the computed one, then compare monthly shipments and cut-off testing around year end, noting Q4 share of revenue fell from 50% to 38%."
+    },
+    {
+      "metric_trend": "Days inventory outstanding of 68 days with inventories rising while operating cash flow lagged profit",
+      "management_quote": "a $68.1 million increase in inventories as a result of increased product demand",
+      "severity": 3,
+      "pattern": "channel_stuffing",
+      "diligence_step": "Review sell-in versus sell-through data, retailer channel inventory levels, and excess-inventory and return reserves, given revenue is recognized on a sell-in basis."
+    }
+  ],
+  "text_risk_score": 5,
+  "summary": "Revenue more than doubled but operating cash flow was well below profit, driven by large receivable and inventory builds. Management attributes both to demand and timing, and its stated DSO differs from the computed metric. Sell-in revenue recognition with return rights warrants cut-off and channel checks. Risk is moderate.",
+  "dropped": [],
+  "blind_id": "C02",
+  "prompt_version": "forensic_v1"
+}

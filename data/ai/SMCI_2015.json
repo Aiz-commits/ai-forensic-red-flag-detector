@@ -1,0 +1,37 @@
+{
+  "gaps": [
+    {
+      "metric_trend": "Cash from operations / net income was -0.44x, with accruals gap at 13.4% of total assets, while profit and revenue grew strongly",
+      "management_quote": "We have sufficient cash on hand to continue to operate for at least the next 12 months.",
+      "severity": 6,
+      "pattern": "receivables_quality_deterioration",
+      "diligence_step": "Reconcile net income to operating cash flow, review working-capital build, and check the liquidity runway against the revolver maturity and covenant headroom."
+    },
+    {
+      "metric_trend": "DSO rose from 53 to 59 days in the metrics table, while the MD&A cites 44 to 48 days",
+      "management_quote": "The increase in our DSO was primarily due to an increase in sales late in the quarter.",
+      "severity": 6,
+      "pattern": "channel_stuffing",
+      "diligence_step": "Reconcile the DSO definitions, review the quarter-end shipment cut-off and the post-period collection of receivables, and test distributor return and price-protection reserves."
+    },
+    {
+      "metric_trend": "Days inventory outstanding of 101 days, with cash used for inventory growth far above the prior year",
+      "management_quote": "The increase in our inventory was to support our anticipated level of growth in net sales in fiscal year 2016.",
+      "severity": 5,
+      "pattern": "inventory_obsolescence_hiding",
+      "diligence_step": "Review inventory aging, reserve adequacy against purchase commitments, and the inventory held at related-party warehouses."
+    },
+    {
+      "metric_trend": "Large related-party supplier balance owed while operating cash flow was negative and payables rose sharply",
+      "management_quote": "We determined that no implicit arrangements exist with Ablecom or its shareholders.",
+      "severity": 5,
+      "pattern": "related_party_transactions",
+      "diligence_step": "Compare Ablecom pricing and payment terms with third-party suppliers, review the variable-interest-entity conclusion, and check components warehoused at Ablecom."
+    }
+  ],
+  "text_risk_score": 6,
+  "summary": "Operating cash flow was negative despite rising profit, driven by inventory and receivables growth. Management attributes this to growth and late-quarter sales. The related-party supplier and distributor channel add risk. The explanations are plausible but merit checks of cut-off, inventory aging and related-party pricing.",
+  "dropped": [],
+  "blind_id": "C04",
+  "prompt_version": "forensic_v1"
+}

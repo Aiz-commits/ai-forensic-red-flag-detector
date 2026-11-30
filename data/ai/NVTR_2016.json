@@ -1,0 +1,37 @@
+{
+  "gaps": [
+    {
+      "metric_trend": "DSO rose from 29 to 93 days while revenue grew 139%",
+      "management_quote": "primarily due to sales in the United States as a result of the commercial launch of Algovita in the United States during the first quarter of 2016",
+      "severity": 6,
+      "pattern": "receivables_quality_deterioration",
+      "diligence_step": "Review receivables aging, allowance for doubtful accounts, distributor payment terms and returns, and the timing of Algovita shipments versus cash collections."
+    },
+    {
+      "metric_trend": "Days inventory outstanding of 297 days against a new product launch",
+      "management_quote": "A 5% write-down of our inventory would change 2016 net loss by approximately $0.3 million",
+      "severity": 5,
+      "pattern": "inventory_obsolescence_hiding",
+      "diligence_step": "Review inventory aging by product, consignment or loaned inventory at hospitals, reserve methodology, and the basis for the small $156,000 write-down."
+    },
+    {
+      "metric_trend": "Gross margin rose from 35.6% to 48.7% while DSO tripled",
+      "management_quote": "These increases were primarily due to a shift in mix toward higher margin products and services",
+      "severity": 4,
+      "pattern": "premature_revenue_recognition",
+      "diligence_step": "Reconcile the margin increase to product and service mix, the new Integer supply pricing, and development revenue; test cut-off on revenue recognized at shipment versus implantation."
+    },
+    {
+      "metric_trend": "New development services revenue of $3.2M from a related-party-linked partner; cash from operations only 0.67x net loss",
+      "management_quote": "We recognized $3.2 million of development and engineering services revenue during fiscal year 2016.",
+      "severity": 4,
+      "pattern": "related_party_transactions",
+      "diligence_step": "Read the Aleva development agreement, the proportional performance estimates, the relationship with Integer, and the cash received versus revenue recognized."
+    }
+  ],
+  "text_risk_score": 6,
+  "summary": "Revenue more than doubled on a product launch, but days sales outstanding tripled and inventory days are very high. A large new development-services revenue line tied to a related partner also needs testing. Heavy spin-off costs explain much of the loss, so the risk is moderate to elevated.",
+  "dropped": [],
+  "blind_id": "C20",
+  "prompt_version": "forensic_v1"
+}

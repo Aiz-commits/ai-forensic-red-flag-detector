@@ -1,0 +1,23 @@
+{
+  "gaps": [
+    {
+      "metric_trend": "DSO fell from 54 to 41 days and cash from operations was 2.36x net income, flattered by a receivables sale",
+      "management_quote": "Higher earnings performance during fiscal 2014 along with the sale of certain accounts receivable drove the increase in cash from operations compared to fiscal 2013.",
+      "severity": 4,
+      "pattern": "none_yet",
+      "diligence_step": "Quantify operating cash flow and DSO excluding the roughly $65.5 million of receivables sold, and check whether the program is recurring and how the sale is accounted for."
+    },
+    {
+      "metric_trend": "DSO dropped sharply and receivables fell 21.5% because of a nonrecourse receivables sale, while the MD&A states no off-balance sheet arrangements",
+      "management_quote": "The Company has no off-balance sheet arrangements as of January 3, 2015",
+      "severity": 3,
+      "pattern": "off_balance_sheet_concealment",
+      "diligence_step": "Read the receivables sale note for derecognition treatment, retained interests, fees and recourse terms, and compare year-end versus average sold balances."
+    }
+  ],
+  "text_risk_score": 4,
+  "summary": "Management is mostly consistent with the numbers. The large drop in days sales outstanding and strong cash flow versus profit are explained by a disclosed receivables sale program. Moderate risk comes from cash flow flattered by that program and the no-off-balance-sheet statement; worth confirming accounting treatment.",
+  "dropped": [],
+  "blind_id": "C14",
+  "prompt_version": "forensic_v1"
+}
