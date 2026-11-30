@@ -1,0 +1,7 @@
+.venv/
+data/raw/
+prompts/_source_guide.md
+.env
+__pycache__/
+.superpowers/
+.pytest_cache/
