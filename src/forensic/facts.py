@@ -11,14 +11,17 @@ from datetime import date, timedelta
 
 TAGS: dict[str, list[str]] = {
     "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
-                "SalesRevenueNet", "SalesRevenueGoodsNet"],
-    "cogs": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"],
+                "SalesRevenueNet", "SalesRevenueGoodsNet", "SalesRevenueServicesNet"],
+    "cogs": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfServices",
+             "CostOfServicesExcludingDepreciationDepletionAndAmortization"],
     "sga": ["SellingGeneralAndAdministrativeExpense"],
-    "depreciation": ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation"],
-    "net_income": ["NetIncomeLoss"],
+    "depreciation": ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation",
+                     "DepreciationAmortizationAndAccretionNet"],
+    "net_income": ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"],
     "cfo": ["NetCashProvidedByUsedInOperatingActivities",
             "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
-    "receivables": ["AccountsReceivableNetCurrent", "ReceivablesNetCurrent"],
+    "receivables": ["AccountsReceivableNetCurrent", "ReceivablesNetCurrent",
+                    "AccountsNotesAndLoansReceivableNetCurrent", "AccountsAndOtherReceivablesNetCurrent"],
     "inventory": ["InventoryNet"],
     "current_assets": ["AssetsCurrent"],
     "ppe_net": ["PropertyPlantAndEquipmentNet"],
@@ -27,7 +30,7 @@ TAGS: dict[str, list[str]] = {
     "current_liabilities": ["LiabilitiesCurrent"],
     "long_term_debt": ["LongTermDebtNoncurrent", "LongTermDebt"],
     "total_liabilities": ["Liabilities"],
-    "retained_earnings": ["RetainedEarningsAccumulatedDeficit"],
+    "retained_earnings": ["RetainedEarningsAccumulatedDeficit", "RetainedEarningsUnappropriated"],
     "ebit": ["OperatingIncomeLoss"],
 }
 FLOW_ITEMS = {"revenue", "cogs", "sga", "depreciation", "net_income", "cfo", "ebit"}
@@ -123,6 +126,11 @@ def _statement(cf: dict, filing: FilingRef, end: date, exact: bool) -> Statement
         if val is None and item in DEFAULT_ZERO:
             val = 0.0
         setattr(st, item, val)
+    if st.sga is None:  # no combined SG&A line: selling + G&A (G&A alone if no selling line)
+        ga = _value(cf, ["GeneralAndAdministrativeExpense"], filing.accession, end, True, exact)
+        selling = _value(cf, ["SellingAndMarketingExpense", "SellingExpense"], filing.accession, end, True, exact)
+        if ga is not None:
+            st.sga = ga + (selling or 0.0)
     if st.total_liabilities is None:
         total = _value(cf, ["LiabilitiesAndStockholdersEquity"], filing.accession, end, False, exact)
         equity = _value(cf, ["StockholdersEquity"], filing.accession, end, False, exact)

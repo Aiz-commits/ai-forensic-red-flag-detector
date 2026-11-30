@@ -84,6 +84,23 @@ def test_missing_optional_defaults_zero():
     assert cur.sga is None
 
 
+def test_sga_from_selling_plus_ga_when_no_total():
+    cf = two_filings_cf()
+    g = cf["facts"]["us-gaap"]
+    g["SellingAndMarketingExpense"] = {"units": {"USD": [f("2016-12-31", 30, A, "2017-02-20", start="2016-01-01")]}}
+    g["GeneralAndAdministrativeExpense"] = {"units": {"USD": [f("2016-12-31", 20, A, "2017-02-20", start="2016-01-01")]}}
+    cur, _ = extract_pair(cf, list_original_10ks(cf)[2016])
+    assert cur.sga == 50
+
+
+def test_sga_ga_only_when_no_selling_line():
+    cf = two_filings_cf()
+    cf["facts"]["us-gaap"]["GeneralAndAdministrativeExpense"] = {
+        "units": {"USD": [f("2016-12-31", 20, A, "2017-02-20", start="2016-01-01")]}}
+    cur, _ = extract_pair(cf, list_original_10ks(cf)[2016])
+    assert cur.sga == 20
+
+
 def test_ignores_10q():
     cf = two_filings_cf()
     cf["facts"]["us-gaap"]["Assets"]["units"]["USD"].append(

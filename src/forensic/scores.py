@@ -53,11 +53,20 @@ def beneish(cur: Statement, prev: Statement) -> dict:
         "LVGI": _div(_leverage(cur), _leverage(prev)),
         "TATA": _div(_sub(cur.net_income, cur.cfo), cur.total_assets),
     }
+    # Soft components: if the company does not report that line in EITHER year, treat the index as
+    # neutral (1.0 = "no change"), a common convention in Beneish replications. Core ones never.
+    soft = {"GMI": ("cogs",), "SGAI": ("sga",), "DEPI": ("depreciation",)}
+    neutral = []
+    for comp, items in soft.items():
+        if c[comp] is None and all(getattr(s, i) is None for s in (cur, prev) for i in items):
+            c[comp] = 1.0
+            neutral.append(comp)
     if any(v is None for v in c.values()):
         c["m_score"], c["m_flag"] = None, None
     else:
         m = M_CONSTANT + sum(M_WEIGHTS[k] * v for k, v in c.items())
         c["m_score"], c["m_flag"] = m, m > M_THRESHOLD
+    c["neutralised"] = ",".join(neutral)
     return c
 
 

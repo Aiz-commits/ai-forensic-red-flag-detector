@@ -41,6 +41,22 @@ def test_missing_sga_gives_none():
     assert r["m_flag"] is None
 
 
+def test_line_not_reported_in_either_year_is_neutral():
+    r = beneish(replace(CUR, cogs=None, sga=None), replace(PREV, cogs=None, sga=None))
+    assert r["GMI"] == 1.0 and r["SGAI"] == 1.0
+    assert r["neutralised"] == "GMI,SGAI"
+    assert r["m_score"] is not None
+
+
+def test_core_component_missing_is_never_neutralised():
+    r = beneish(replace(CUR, receivables=None), replace(PREV, receivables=None))
+    assert r["DSRI"] is None and r["m_score"] is None
+
+
+def test_neutralised_empty_when_all_reported():
+    assert beneish(CUR, PREV)["neutralised"] == ""
+
+
 def test_zero_division_gives_none():
     r = beneish(CUR, replace(PREV, revenue=0))
     assert r["m_score"] is None
