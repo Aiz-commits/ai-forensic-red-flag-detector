@@ -1,0 +1,21 @@
+ticker,cik,name,sic,role,pair_id,manipulated_years,disclosure_date,source_url,notes
+KHC,1637459,Kraft Heinz Co,2030,fraud,1,2015-2018,2017-11-06,https://www.sec.gov/newsroom/press-releases/2021-174,First EDGAR warning: 8-K Item 4.02 non-reliance 0001193125-17-334467 (quarterly restatement); SEC case on procurement-savings misstatements 2015-2018
+PEP,77476,PepsiCo Inc,2080,peer,1,2015-2018,2017-11-06,,Peer: same 2-digit SIC (no same-SIC firm of similar size); Coca-Cola skipped due to 2005 SEC disclosure action; no SEC accounting enforcement found (sec.gov search 2026-11-30)
+MDXG,1376339,MiMedx Group Inc,3841,fraud,2,2013-2017,2018-03-02,https://www.sec.gov/newsroom/press-releases/2019-243,First EDGAR warning: NT 10-K 0001376339-18-000020 (real delay); short-seller reports from Sept 2017 do not change the test year
+NVTR,1648893,Nuvectra Corp,3841,peer,2,2013-2017,2018-03-02,,Peer: same SIC; size ratio 1.02 in test year; no SEC accounting enforcement found (sec.gov search 2026-11-30)
+SMCI,1375365,Super Micro Computer Inc,3571,fraud,3,2015-2017,2015-11-10,https://www.sec.gov/newsroom/press-releases/2020-190,First EDGAR warning: NT 10-Q 0001628280-15-008619 (real delay); fiscal year ends June
+FIT,1447599,Fitbit Inc,3571,peer,3,2015-2017,2015-11-10,,Peer: same SIC; size ratio 0.96; only SEC item found is a third-party market-manipulation case (not company accounting)
+SNCR,1131554,Synchronoss Technologies Inc,7371,fraud,4,2013-2017,2017-05-12,https://www.sec.gov/newsroom/press-releases/2022-101,First EDGAR warning: NT 10-Q 0001131554-17-000068 (real delay)
+EPAM,1352010,EPAM Systems Inc,7371,peer,4,2013-2017,2017-05-12,,Peer: same SIC; size ratio 0.88; no SEC accounting enforcement found (sec.gov search 2026-11-30)
+CGI,865941,Celadon Group Inc,4213,fraud,5,2016-2017,2017-05-01,https://www.sec.gov/newsroom/press-releases/2019-60,First EDGAR warning: 8-K Item 4.02 0001008886-17-000064; fiscal year ends June
+KNX,929452,Knight Transportation Inc,4213,peer,5,2016-2017,2017-05-01,,Peer: same SIC; size ratio 0.99; no SEC accounting enforcement found (sec.gov search 2026-11-30)
+ICON,857737,Iconix Brand Group Inc,3140,fraud,6,2013-2015,2015-11-05,https://www.sec.gov/newsroom/press-releases/2019-251,First EDGAR warning: 8-K Item 4.02 0001193125-15-368533 (earlier Aug 2015 NT 10-Q was filed within grace period)
+WWW,110471,Wolverine World Wide Inc,3140,peer,6,2013-2015,2015-11-05,,Peer: same SIC; size ratio 0.90; no SEC accounting enforcement found (sec.gov search 2026-11-30)
+TNGO,1182325,Tangoe Inc,7372,fraud,7,2013-2015,2016-03-07,https://www.sec.gov/newsroom/press-releases/2018-175,First EDGAR warning: 8-K Item 4.02 0001104659-16-102988
+SEAC,1019671,SeaChange International Inc,7372,peer,7,2013-2015,2016-03-07,,Peer: same SIC; size ratio 0.99; no SEC accounting enforcement found (sec.gov search 2026-11-30)
+OSIR,1360886,Osiris Therapeutics Inc,2836,fraud,8,2014-2015,2015-11-10,https://www.sec.gov/newsroom/press-releases/2017-207,First EDGAR warning: NT 10-Q 0001104659-15-077466 (real delay); March 2015 NT 10-K was filed within grace period
+LADX,799698,LadRx Corp (formerly CytRx),2836,peer,8,2014-2015,2015-11-10,,Peer: same SIC; size ratio 0.97; no SEC accounting enforcement found (sec.gov search 2026-11-30)
+SCOR,1158172,comScore Inc,7389,fraud,9,2014-2015,2016-02-29,https://www.sec.gov/newsroom/press-releases/2019-186,First EDGAR warning: NT 10-K 0001193125-16-485483 (real delay)
+LQDT,1235468,Liquidity Services Inc,7389,peer,9,2014-2015,2016-02-29,,Peer: same SIC; size ratio 1.00; no SEC accounting enforcement found (sec.gov search 2026-11-30)
+RRTS,1440024,Roadrunner Transportation Systems Inc,4731,fraud,10,2013-2016,2017-01-30,https://www.sec.gov/files/litigation/admin/2023/33-11156.pdf,First EDGAR warning: 8-K Item 4.02 0001440024-17-000002; March 2016 NT 10-K was filed within grace period
+HUBG,940942,Hub Group Inc,4731,peer,10,2013-2016,2017-01-30,,Peer: same SIC; size ratio 0.99; no SEC accounting enforcement found (sec.gov search 2026-11-30)

@@ -64,7 +64,8 @@ class FilingRef:
 
     @property
     def fiscal_year(self) -> int:
-        return self.period_end.year
+        # 52/53-week years can end in early January: label by the year most of the period fell in.
+        return (self.period_end - timedelta(days=90)).year
 
 
 def _d(s: str) -> date:

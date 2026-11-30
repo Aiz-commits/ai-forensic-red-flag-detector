@@ -51,6 +51,16 @@ def test_june_fiscal_year():
     assert list_original_10ks(cf)[2017].period_end == date(2017, 6, 30)
 
 
+def test_52_53_week_year_ending_early_january():
+    cf = cf_from({"Assets": [
+        f("2016-01-03", 10, "FY15", "2016-03-03"),
+        f("2016-12-31", 11, "FY16", "2017-02-23"),
+    ]})
+    filings = list_original_10ks(cf)
+    assert filings[2015].accession == "FY15"
+    assert filings[2016].accession == "FY16"
+
+
 def test_prior_year_from_same_filing():
     cf = two_filings_cf()
     cf["facts"]["us-gaap"]["Revenues"]["units"]["USD"].append(
