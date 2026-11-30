@@ -1,0 +1,30 @@
+{
+  "formulas": {
+    "frauds_flagged": 5,
+    "frauds_total": 10,
+    "peers_flagged": 2,
+    "peers_total": 9,
+    "not_computable": 1
+  },
+  "ai": {
+    "frauds_flagged": 0,
+    "frauds_total": 0,
+    "peers_flagged": 0,
+    "peers_total": 0,
+    "not_computable": 20
+  },
+  "combined_or": {
+    "frauds_flagged": 5,
+    "frauds_total": 5,
+    "peers_flagged": 2,
+    "peers_total": 2,
+    "not_computable": 13
+  },
+  "combined_and": {
+    "frauds_flagged": 0,
+    "frauds_total": 5,
+    "peers_flagged": 0,
+    "peers_total": 7,
+    "not_computable": 8
+  }
+}
