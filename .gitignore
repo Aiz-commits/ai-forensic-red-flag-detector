@@ -5,3 +5,4 @@ prompts/_source_guide.md
 __pycache__/
 .superpowers/
 .pytest_cache/
+data/ai_inputs/_key.csv
