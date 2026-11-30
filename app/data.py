@@ -1,0 +1,34 @@
+"""Plain loaders for the app (no Streamlit import, so they are unit-testable)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_summary() -> dict:
+    return json.loads((ROOT / "results" / "summary.json").read_text())
+
+
+def load_evaluation() -> pd.DataFrame:
+    return pd.read_csv(ROOT / "results" / "evaluation.csv")
+
+
+def load_panel() -> pd.DataFrame:
+    return pd.read_csv(ROOT / "data" / "processed" / "panel.csv")
+
+
+def load_cases() -> pd.DataFrame:
+    return pd.read_csv(ROOT / "data" / "cases.csv")
+
+
+def load_ai(ticker: str, year: int) -> dict | None:
+    path = ROOT / "data" / "ai" / f"{ticker}_{year}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def filing_url(cik: int, accession: str) -> str:
+    return f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession.replace('-', '')}/"
