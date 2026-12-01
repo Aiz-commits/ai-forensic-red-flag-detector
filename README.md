@@ -1,5 +1,7 @@
 # AI Forensic Red-Flag Detector
 
+**Live app:** https://ai-forensic-red-flags.streamlit.app
+
 **Question:** do two classic accounting formulas (Beneish M-Score, Altman Z-Score) and a **blind, quote-verified
 AI reading** of management's own words flag companies that the SEC later charged with accounting fraud more
 often than similar honest companies?
