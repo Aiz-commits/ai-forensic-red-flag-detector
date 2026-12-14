@@ -17,11 +17,23 @@ def test_quote_normalisation():
 
 
 def test_fabricated_quote_dropped():
-    raw = {"gaps": [gap("collections were weak")], "text_risk_score": 6, "summary": "x"}
+    raw = {"gaps": [gap("collections were weak"), gap("demand was robust")], "text_risk_score": 6, "summary": "x"}
     clean, log = validate_ai_output(raw, TEXT)
-    assert clean["gaps"] == []
+    assert [g["management_quote"] for g in clean["gaps"]] == ["demand was robust"]
     assert "collections were weak" in log[0]
     assert clean["dropped"] == ["collections were weak"]
+
+
+def test_every_quote_dropped_raises():
+    # The score rests on the gaps; if none of their quotes is real, the score has no support.
+    raw = {"gaps": [gap("collections were weak"), gap("sales fell")], "text_risk_score": 9, "summary": "x"}
+    with pytest.raises(ValueError, match="every quote"):
+        validate_ai_output(raw, TEXT)
+
+
+def test_no_gaps_given_is_still_valid():
+    clean, _ = validate_ai_output({"gaps": [], "text_risk_score": 2, "summary": ""}, TEXT)
+    assert clean["text_risk_score"] == 2
 
 
 def test_score_clamped():

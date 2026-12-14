@@ -36,6 +36,8 @@ def validate_ai_output(raw: dict, mdna_text: str) -> tuple[dict, list[str]]:
         if g.get("pattern") not in PATTERNS:
             g["pattern"] = "none_yet"
         gaps.append(g)
+    if dropped and not gaps:
+        raise ValueError(f"every quote was dropped ({len(dropped)}); the score has no verified support")
     clean = {"gaps": gaps, "text_risk_score": _clamp(raw["text_risk_score"]),
              "summary": str(raw.get("summary", "")), "dropped": dropped}
     return clean, log

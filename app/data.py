@@ -25,6 +25,13 @@ def load_cases() -> pd.DataFrame:
     return pd.read_csv(ROOT / "data" / "cases.csv")
 
 
+def company_choices(cases: pd.DataFrame, panel: pd.DataFrame, ev: pd.DataFrame) -> list[str]:
+    """Tickers the Company page can show: a test-year row in the panel and a row in the evaluation.
+    A company excluded by the pipeline has neither, so it is left out instead of crashing the page."""
+    ok = set(panel.loc[panel.is_test_year == True, "ticker"]) & set(ev.ticker)  # noqa: E712
+    return [t for t in cases.ticker if t in ok]
+
+
 def load_ai(ticker: str, year: int) -> dict | None:
     path = ROOT / "data" / "ai" / f"{ticker}_{year}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None

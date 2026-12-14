@@ -2,12 +2,13 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from data import filing_url, load_ai, load_cases, load_evaluation, load_panel
+from data import company_choices, filing_url, load_ai, load_cases, load_evaluation, load_panel
 
 st.set_page_config(page_title="Company view", page_icon="🔎", layout="wide")
 cases, panel, ev = load_cases(), load_panel(), load_evaluation()
+choosable = set(company_choices(cases, panel, ev))
 label = {r.ticker: f"{r.ticker} — {r.name} ({'SEC-charged fraud' if r.role == 'fraud' else 'honest peer'})"
-         for r in cases.itertuples()}
+         for r in cases.itertuples() if r.ticker in choosable}
 ticker = st.selectbox("Company", list(label), format_func=label.get)
 case = cases.set_index("ticker").loc[ticker]
 rows = panel[panel.ticker == ticker].sort_values("fiscal_year")
