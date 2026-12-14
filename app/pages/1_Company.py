@@ -2,9 +2,14 @@
 import plotly.graph_objects as go
 import streamlit as st
 
+from style import apply_style, footer, html
 from data import company_choices, filing_url, load_ai, load_cases, load_evaluation, load_panel
 
+LINKS = [("Code on GitHub", "https://github.com/Aiz-commits/ai-forensic-red-flag-detector"),
+         ("LinkedIn", "https://www.linkedin.com/in/ilyass-aizzi")]
+
 st.set_page_config(page_title="Company view", page_icon="🔎", layout="wide")
+apply_style("Fraud Red-Flag Detector", "A student research project · 2026")
 cases, panel, ev = load_cases(), load_panel(), load_evaluation()
 choosable = set(company_choices(cases, panel, ev))
 label = {r.ticker: f"{r.ticker} — {r.name} ({'SEC-charged fraud' if r.role == 'fraud' else 'honest peer'})"
@@ -59,3 +64,4 @@ else:
             st.caption(f"Next check: {g['diligence_step']}")
     if ai.get("dropped"):
         st.caption(f"{len(ai['dropped'])} quote(s) removed because they were not found word-for-word in the report.")
+html(footer(LINKS, "A student learning project by Ilyass Aizzi — a flag is a warning sign, never proof of fraud."))

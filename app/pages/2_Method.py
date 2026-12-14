@@ -1,8 +1,13 @@
 """Method page: plain-English explanation of every step."""
 import streamlit as st
+from style import apply_style, footer, html, page_header
+
+LINKS = [("Code on GitHub", "https://github.com/Aiz-commits/ai-forensic-red-flag-detector"),
+         ("LinkedIn", "https://www.linkedin.com/in/ilyass-aizzi")]
 
 st.set_page_config(page_title="Method", page_icon="🔎", layout="wide")
-st.title("How it works")
+apply_style("Fraud Red-Flag Detector", "A student research project · 2026")
+page_header("How it works", "Every step in plain English: the companies, the year tested, the formulas, the AI and the rules.")
 st.markdown("""
 ### 1. The companies
 - **10 companies the SEC charged** over their financial reporting (fraud years 2013–2018), each with an SEC source.
@@ -39,3 +44,4 @@ Formulas flag = M-Score flag OR Z distress · AI flag = score ≥ 7 · Combined 
 Combined AND = formula flag AND AI ≥ 5.
 """)
 st.info("Research and education project. Not investment advice.")
+html(footer(LINKS, "A student learning project by Ilyass Aizzi — a flag is a warning sign, never proof of fraud."))
