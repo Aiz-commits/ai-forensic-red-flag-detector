@@ -2,7 +2,8 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from data import hidden_labels, load_cases, load_evaluation, load_panel, load_summary
+from data import load_cases, load_evaluation, load_panel, load_summary
+from hidden_names import hidden_labels
 from style import BLUE, apply_style, card, footer, hero, html, stat
 
 LINKS = [("Code on GitHub", "https://github.com/Aiz-commits/ai-forensic-red-flag-detector"),

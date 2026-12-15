@@ -1,6 +1,7 @@
 import pandas as pd
 
-from app.data import company_choices, hidden_labels, hide_names, load_ai, load_cases, load_evaluation, load_panel, load_summary
+from app.data import company_choices, load_ai, load_cases, load_evaluation, load_panel, load_summary
+from app.hidden_names import hidden_labels, hide_names
 
 
 def test_company_choices_skip_excluded_ticker():

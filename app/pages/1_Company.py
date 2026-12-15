@@ -3,7 +3,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from style import apply_style, footer, html
-from data import company_choices, hidden_labels, hide_names, load_ai, load_cases, load_evaluation, load_panel
+from data import company_choices, load_ai, load_cases, load_evaluation, load_panel
+from hidden_names import hidden_labels, hide_names
 
 LINKS = [("Code on GitHub", "https://github.com/Aiz-commits/ai-forensic-red-flag-detector"),
          ("LinkedIn", "https://www.linkedin.com/in/ilyass-aizzi")]

@@ -4,7 +4,8 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
-from app.data import LINKED_NAMES, load_cases
+from app.data import load_cases
+from app.hidden_names import LINKED_NAMES
 
 APP = Path(__file__).resolve().parents[1] / "app"
 CASES = load_cases()

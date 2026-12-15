@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 import pandas as pd
@@ -31,22 +30,6 @@ def company_choices(cases: pd.DataFrame, panel: pd.DataFrame, ev: pd.DataFrame) 
     A company excluded by the pipeline has neither, so it is left out instead of crashing the page."""
     ok = set(panel.loc[panel.is_test_year == True, "ticker"]) & set(ev.ticker)  # noqa: E712
     return [t for t in cases.ticker if t in ok]
-
-
-# Other real names that appear inside the AI quotes and would reveal the hidden company.
-LINKED_NAMES = ("Arthrex", "Stryker", "19th Capital", "AvKARE", "Stability", "Algovita", "Aleva", "Integer",
-                "Ablecom", "NESA")
-
-
-def hidden_labels(cases: pd.DataFrame) -> dict[str, str]:
-    """Ticker -> 'Company 07 (honest peer)'. The app shows these instead of real names."""
-    return {r.ticker: f"Company {i:02d} ({'SEC-charged fraud' if r.role == 'fraud' else 'honest peer'})"
-            for i, r in enumerate(cases.itertuples(), 1)}
-
-
-def hide_names(text: str) -> str:
-    """Replace linked real names in a displayed text with [name hidden]."""
-    return re.sub(r"\b(" + "|".join(map(re.escape, LINKED_NAMES)) + r")\b", "[name hidden]", text)
 
 
 def load_ai(ticker: str, year: int) -> dict | None:
