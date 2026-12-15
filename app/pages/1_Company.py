@@ -3,7 +3,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from style import apply_style, footer, html
-from data import company_choices, filing_url, load_ai, load_cases, load_evaluation, load_panel
+from data import company_choices, hidden_labels, hide_names, load_ai, load_cases, load_evaluation, load_panel
 
 LINKS = [("Code on GitHub", "https://github.com/Aiz-commits/ai-forensic-red-flag-detector"),
          ("LinkedIn", "https://www.linkedin.com/in/ilyass-aizzi")]
@@ -12,23 +12,21 @@ st.set_page_config(page_title="Company view", page_icon="🔎", layout="wide")
 apply_style("Fraud Red-Flag Detector", "A student research project · 2026")
 cases, panel, ev = load_cases(), load_panel(), load_evaluation()
 choosable = set(company_choices(cases, panel, ev))
-label = {r.ticker: f"{r.ticker} — {r.name} ({'SEC-charged fraud' if r.role == 'fraud' else 'honest peer'})"
-         for r in cases.itertuples() if r.ticker in choosable}
-ticker = st.selectbox("Company", list(label), format_func=label.get)
-case = cases.set_index("ticker").loc[ticker]
+label = {t: text for t, text in hidden_labels(cases).items() if t in choosable}
+chosen = st.selectbox("Company", list(label.values()))
+ticker = next(t for t, text in label.items() if text == chosen)
 rows = panel[panel.ticker == ticker].sort_values("fiscal_year")
 test = rows[rows.is_test_year == True].iloc[0]  # noqa: E712
 e = ev.set_index("ticker").loc[ticker]
 
-st.title(label[ticker])
+st.title(chosen)
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Test year", int(test.fiscal_year))
 c2.metric("M-Score", "n/a" if test.m_score != test.m_score else f"{test.m_score:.2f}")
 c3.metric("Z-Score", "n/a" if test.z_score != test.z_score else f"{test.z_score:.2f}")
 c4.metric("AI risk score", f"{int(e.ai_score)} / 10" if e.ai_score == e.ai_score else "n/a")
-st.markdown(f"[Original annual report on SEC EDGAR]({filing_url(case.cik, test.accession)})"
-            + (f" · [SEC enforcement source]({case.source_url})" if isinstance(case.source_url, str) else ""))
-st.caption(f"Why this test year: {case.notes}")
+st.caption("A real company with its name hidden: this project is about the warning signs, not about blaming anyone. "
+           "The test year is the last annual report filed before the first public warning sign.")
 
 
 def trend(col, line, title):
@@ -56,12 +54,12 @@ ai = load_ai(ticker, int(test.fiscal_year))
 if ai is None:
     st.write("No AI result for this company.")
 else:
-    st.write(ai["summary"])
+    st.write(hide_names(ai["summary"]))
     for g in ai["gaps"]:
         with st.container(border=True):
-            st.markdown(f"**{g['metric_trend']}** · severity {g['severity']}/10 · pattern: `{g['pattern']}`")
-            st.markdown(f"> “{g['management_quote']}”")
-            st.caption(f"Next check: {g['diligence_step']}")
+            st.markdown(f"**{hide_names(g['metric_trend'])}** · severity {g['severity']}/10 · pattern: `{g['pattern']}`")
+            st.markdown(f"> “{hide_names(g['management_quote'])}”")
+            st.caption(f"Next check: {hide_names(g['diligence_step'])}")
     if ai.get("dropped"):
         st.caption(f"{len(ai['dropped'])} quote(s) removed because they were not found word-for-word in the report.")
 html(footer(LINKS, "A student learning project by Ilyass Aizzi — a flag is a warning sign, never proof of fraud."))

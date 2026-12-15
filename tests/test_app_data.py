@@ -1,6 +1,6 @@
 import pandas as pd
 
-from app.data import company_choices, filing_url, load_ai, load_cases, load_evaluation, load_panel, load_summary
+from app.data import company_choices, hidden_labels, hide_names, load_ai, load_cases, load_evaluation, load_panel, load_summary
 
 
 def test_company_choices_skip_excluded_ticker():
@@ -38,5 +38,12 @@ def test_load_ai_existing_and_missing():
     assert load_ai("NOPE", 1999) is None
 
 
-def test_filing_url():
-    assert filing_url(1, "0000001-17-000001") == "https://www.sec.gov/Archives/edgar/data/1/000000117000001/"
+def test_hidden_labels_never_show_name_or_ticker():
+    labels = hidden_labels(load_cases())
+    assert len(set(labels.values())) == 20
+    assert labels["PEP"] == "Company 02 (honest peer)"
+
+
+def test_hide_names_keeps_normal_words():
+    assert hide_names("partnerships with Arthrex and Stryker.") == "partnerships with [name hidden] and [name hidden]."
+    assert hide_names("The Integration Program") == "The Integration Program"

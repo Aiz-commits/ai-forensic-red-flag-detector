@@ -2,7 +2,7 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from data import load_evaluation, load_panel, load_summary
+from data import hidden_labels, load_cases, load_evaluation, load_panel, load_summary
 from style import BLUE, apply_style, card, footer, hero, html, stat
 
 LINKS = [("Code on GitHub", "https://github.com/Aiz-commits/ai-forensic-red-flag-detector"),
@@ -13,10 +13,21 @@ st.set_page_config(page_title="AI Forensic Red-Flag Detector", page_icon="🔎",
 apply_style("Fraud Red-Flag Detector", "A student research project · 2026")
 FRAUD, PEER = "#eb6834", BLUE
 
-html(hero("Student research · SEC fraud cases · 2014–2016 reports",
-          "Can simple tools spot ", "warning signs", " of accounting fraud before it becomes news?",
-          "I took 10 companies the SEC later charged with accounting fraud and 10 similar honest companies, "
-          "and checked the last annual report each published before any public warning sign."))
+html(hero("The problem: accounting fraud",
+          "Some companies ", "lie", " about how much money they make.",
+          "People trust the yearly report and invest. When the truth comes out, they can lose their savings, "
+          "and workers can lose their jobs."))
+problem = [("👥", "Who has the problem", "Anyone who trusts a company's report: savers, investors and workers."),
+           ("⚠️", "What goes wrong", "The report shows profit that is not real, and people find out too late, from the news."),
+           ("🔎", "Why it matters", "Warning signs can already be in the report. Seen early, they are a reason to look closer.")]
+for col, (icon, title, body) in zip(st.columns(3), problem):
+    with col:
+        html(card(title, body, icon))
+
+st.subheader("What I built: a tool that looks for red flags")
+st.markdown("Can simple tools spot warning signs **before** the news does? I tested mine on 10 companies later charged "
+            "with accounting fraud by the SEC (the US market regulator) and 10 similar honest ones. It only saw the "
+            "last yearly report from before the first public warning. Company names are hidden.")
 
 summary = load_summary()
 ev = load_evaluation()
@@ -54,13 +65,14 @@ st.caption(f"Exploratory, not a pre-set rule: average AI risk score {mean_f:.1f}
            f"{mean_p:.1f} for honest companies (scale 1–10).")
 
 st.subheader("M-Score in the test year")
+labels = hidden_labels(load_cases())
 panel = load_panel()
 tests = panel[panel.is_test_year == True].dropna(subset=["m_score"])  # noqa: E712
 fig = go.Figure()
 for role, color, label in [("fraud", FRAUD, "SEC-charged fraud"), ("peer", PEER, "Honest peer")]:
     d = tests[tests.role == role]
     fig.add_trace(go.Scatter(
-        x=d.m_score, y=[label] * len(d), mode="markers", name=label, text=d.ticker,
+        x=d.m_score, y=[label] * len(d), mode="markers", name=label, text=d.ticker.map(labels),
         marker=dict(size=13, color=color, line=dict(width=2, color="#FFFFFF")),
         hovertemplate="<b>%{text}</b><br>M-Score %{x:.2f}<extra></extra>"))
 fig.add_vline(x=-1.78, line=dict(color="#888", width=1, dash="dot"),
@@ -71,7 +83,7 @@ fig.update_layout(height=300, plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF", m
                   xaxis=dict(title="Beneish M-Score", gridcolor="#eee", zeroline=False),
                   yaxis=dict(showgrid=False, automargin=True), legend=dict(orientation="h", y=1.15))
 st.plotly_chart(fig, width="stretch")
-st.caption("One company (LADX) has no M-Score: an early-stage biotech with almost no revenue.")
+st.caption("One company has no M-Score: an early-stage biotech with almost no revenue.")
 
 st.subheader("Limitations — read before quoting any number")
 st.markdown("""
